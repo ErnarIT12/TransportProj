@@ -1,0 +1,14 @@
+CREATE TABLE IF NOT EXISTS route (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    start_point VARCHAR(100) NOT NULL,
+    end_point VARCHAR(100) NOT NULL,
+    distance_km DOUBLE PRECISION NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS bus (
+    id SERIAL PRIMARY KEY,
+    plate VARCHAR(32) NOT NULL,
+    route_id INT NOT NULL REFERENCES route(id) ON DELETE RESTRICT,
+    capacity INT NOT NULL
+);

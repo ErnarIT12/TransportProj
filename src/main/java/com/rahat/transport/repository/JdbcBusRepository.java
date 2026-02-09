@@ -84,7 +84,12 @@ public class JdbcBusRepository implements BusRepository {
             stmt.setInt(2, bus.getRouteId());
             stmt.setInt(3, bus.getCapacity());
             stmt.setInt(4, id);
-            stmt.executeUpdate();
+            
+            int rowsUpdated = stmt.executeUpdate();
+            if (rowsUpdated == 0) {
+                throw new DataAccessException("Failed to update bus: bus not found with id " + id, null);
+            }
+
             return new Bus(id, bus.getPlate(), bus.getRouteId(), bus.getCapacity());
         } catch (SQLException e) {
             throw new DataAccessException("Failed to update bus", e);

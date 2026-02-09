@@ -24,12 +24,12 @@ public class BusController {
     }
 
     @GetMapping("/{id}")
-    public Bus getById(@PathVariable int id) {
+    public Bus getById(@PathVariable("id") int id) {
         return service.getById(id);
     }
 
     @GetMapping("/search")
-    public List<Bus> search(@RequestParam int routeId) {
+    public List<Bus> search(@RequestParam("routeId") int routeId) {
         return service.searchByRoute(routeId);
     }
 
@@ -44,13 +44,13 @@ public class BusController {
     }
 
     @PutMapping("/{id}")
-    public Bus update(@PathVariable int id, @RequestBody BusDto dto) {
+    public Bus update(@PathVariable("id") int id, @RequestBody BusDto dto) {
         return service.update(id, dto);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable int id) {
+    public void delete(@PathVariable("id") int id) {
         service.delete(id);
     }
 }

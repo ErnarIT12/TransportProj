@@ -86,7 +86,12 @@ public class JdbcRouteRepository implements RouteRepository {
             stmt.setString(3, route.getEndPoint());
             stmt.setDouble(4, route.getDistanceKm());
             stmt.setInt(5, id);
-            stmt.executeUpdate();
+            
+            int rowsUpdated = stmt.executeUpdate();
+            if (rowsUpdated == 0) {
+                throw new DataAccessException("Failed to update route: route not found with id " + id, null);
+            }
+
             return new Route(id, route.getName(), route.getStartPoint(), route.getEndPoint(), route.getDistanceKm());
         } catch (SQLException e) {
             throw new DataAccessException("Failed to update route", e);

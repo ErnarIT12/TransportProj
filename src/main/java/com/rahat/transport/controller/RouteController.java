@@ -24,7 +24,7 @@ public class RouteController {
     }
 
     @GetMapping("/{id}")
-    public Route getById(@PathVariable int id) {
+    public Route getById(@PathVariable("id") int id) {
         return service.getById(id);
     }
 
@@ -34,13 +34,13 @@ public class RouteController {
     }
 
     @PutMapping("/{id}")
-    public Route update(@PathVariable int id, @RequestBody RouteDto dto) {
+    public Route update(@PathVariable("id") int id, @RequestBody RouteDto dto) {
         return service.update(id, dto);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable int id) {
+    public void delete(@PathVariable("id") int id) {
         service.delete(id);
     }
 }

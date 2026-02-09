@@ -27,6 +27,8 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(DataAccessException.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public ErrorResponse handleData(DataAccessException e) {
-        return new ErrorResponse("Database error");
+        // Return the actual cause message if available, otherwise generic
+        String message = e.getCause() != null ? e.getCause().getMessage() : e.getMessage();
+        return new ErrorResponse("Database error: " + message);
     }
 }
